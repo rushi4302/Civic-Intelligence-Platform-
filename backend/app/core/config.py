@@ -1,9 +1,32 @@
-from pydantic import BaseModel
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseModel):
-    app_name: str = "Civic Intelligence Platform API"
-    api_v1_prefix: str = "/api/v1"
+class Settings(BaseSettings):
+    # Application
+    app_name: str
+    app_version: str
+    debug: bool
 
+    # Database
+    database_url: str
 
+    # JWT
+    jwt_secret_key: str
+    jwt_algorithm: str
+    access_token_expire_minutes: int
+
+    # Cloudinary
+    cloudinary_cloud_name: str = ""
+    cloudinary_api_key: str = ""
+    cloudinary_api_secret: str = ""
+
+    # AI
+    ai_model_path: str = ""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        case_sensitive=False,
+    )
+
+    
 settings = Settings()
