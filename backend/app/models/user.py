@@ -1,8 +1,9 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Integer, String
+from sqlalchemy import Boolean, DateTime, Enum, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.core.roles import UserRole
 from app.database.base import Base
 
 
@@ -25,6 +26,12 @@ class User(Base):
         nullable=False,
     )
 
+    role: Mapped[UserRole] = mapped_column(
+        Enum(UserRole),
+        default=UserRole.CITIZEN,
+        nullable=False,
+    )
+
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
@@ -40,3 +47,17 @@ class User(Base):
         default=datetime.utcnow,
         onupdate=datetime.utcnow,
     )
+
+    # Password Reset
+    reset_token: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
+
+    reset_token_expiry: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        nullable=True,
+    )
+
+
+    

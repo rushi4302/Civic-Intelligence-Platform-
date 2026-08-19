@@ -15,6 +15,14 @@ class Settings(BaseSettings):
     jwt_algorithm: str
     access_token_expire_minutes: int
 
+    # Email
+    mail_username: str
+    mail_password: str
+    mail_from: str
+    mail_port: int
+    mail_server: str
+    mail_from_name: str
+
     # Cloudinary
     cloudinary_cloud_name: str = ""
     cloudinary_api_key: str = ""
@@ -28,5 +36,5 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    
+
 settings = Settings()
