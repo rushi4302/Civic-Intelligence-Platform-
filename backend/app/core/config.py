@@ -24,9 +24,9 @@ class Settings(BaseSettings):
     mail_from_name: str
 
     # Cloudinary
-    cloudinary_cloud_name: str = ""
-    cloudinary_api_key: str = ""
-    cloudinary_api_secret: str = ""
+    cloudinary_cloud_name: str 
+    cloudinary_api_key: str
+    cloudinary_api_secret: str 
 
     # AI
     ai_model_path: str = ""

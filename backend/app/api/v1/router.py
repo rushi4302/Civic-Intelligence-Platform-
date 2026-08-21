@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     posts,
     search,
     users,
+    uploads,
 )
 
 router = APIRouter()
@@ -23,3 +24,4 @@ router.include_router(search.router, tags=["search"])
 router.include_router(municipality.router, tags=["municipality"])
 router.include_router(contractor.router, tags=["contractor"])
 router.include_router(ai.router, tags=["ai"])
+router.include_router(uploads.router, tags=["uploads"])
