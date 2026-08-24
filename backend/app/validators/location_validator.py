@@ -1,0 +1,1 @@
+"""Location-related validation helpers."""

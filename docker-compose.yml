@@ -1,3 +1,16 @@
-version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    container_name: civic_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: civic_db
+      POSTGRES_USER: civic_user
+      POSTGRES_PASSWORD: civic_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - civic_postgres_data:/var/lib/postgresql/data
 
-services: {}
+volumes:
+  civic_postgres_data:
